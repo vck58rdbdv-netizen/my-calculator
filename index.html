@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องคิดเลขของฉัน</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f3f4f6; margin: 0; }
+        .calculator { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); text-align: center; }
+        input { width: 90%; height: 50px; font-size: 28px; text-align: right; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; padding: 0 10px; }
+        button { width: 55px; height: 55px; font-size: 20px; margin: 5px; cursor: pointer; border-radius: 8px; border: none; background-color: #e5e7eb; transition: 0.2s; }
+        button:hover { background-color: #d1d5db; }
+        .btn-calc { background-color: #3b82f6; color: white; }
+        .btn-calc:hover { background-color: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2 style="color: #374151;">เครื่องคิดเลข 📱</h2>
+        <input type="text" id="display" disabled>
+        <br>
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('/')" class="btn-calc">÷</button><br>
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('*')" class="btn-calc">×</button><br>
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="append('-')" class="btn-calc">-</button><br>
+        <button onclick="clearDisplay()" style="background-color: #fca5a5; color: #7f1d1d;">C</button>
+        <button onclick="append('0')">0</button>
+        <button onclick="calculate()" class="btn-calc">=</button>
+        <button onclick="append('+')" class="btn-calc">+</button>
+    </div>
+
+    <script>
+        function append(val) { document.getElementById('display').value += val; }
+        function clearDisplay() { document.getElementById('display').value = ''; }
+        function calculate() {
+            try { document.getElementById('display').value = eval(document.getElementById('display').value); }
+            catch(e) { document.getElementById('display').value = 'Error'; }
+        }
+
+        // ปลุกผู้จัดการหลังร้าน (Service Worker) ให้เริ่มทำงาน
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+            .then(() => console.log('✅ Service Worker ทำงานแล้ว!'))
+            .catch((err) => console.log('❌ Service Worker มีปัญหา:', err));
+        }
+    </script>
+</body>
+</html>
